@@ -42,17 +42,17 @@ public class PlayerController : MonoBehaviour
         
         currentAngle = transform.localEulerAngles.y;
         //180 (starting angle) plus the additional angle you're turning to, positive or negative dependant on input
-        float targetAngle = 180 + (targetAngleMax*-horizontalInput);
+        float targetAngle = (targetAngleMax*-horizontalInput);
         //Make steps from current angle to target angle 
         float nextAngleMovedTo = Mathf.MoveTowardsAngle(currentAngle,targetAngle,turnSpeed*Time.deltaTime);
         //turn handler using nextAngleMovedTo
-        playerModel.localRotation = Quaternion.Euler(0f, nextAngleMovedTo, 0f);
+        transform.localRotation = Quaternion.Euler(0f, nextAngleMovedTo, 0f);
 
         //If not going straight & particles are off
         if (horizontalInput != 0 && !currentParticle.isPlaying){
             //set particle to left or right depending on input
-            if(horizontalInput > 0){currentParticle = leftSkiParticles;}
-            else{currentParticle = rightSkiParticles;}
+            if(horizontalInput > 0){currentParticle = rightSkiParticles;}
+            else{currentParticle = leftSkiParticles;}
             //play particles 
             currentParticle.Play();
         }
