@@ -41,23 +41,48 @@ public class PlayerController : MonoBehaviour
         horizontalInput = Input.GetAxisRaw("Horizontal"); 
         
         currentAngle = transform.localEulerAngles.y;
-        //180 (starting angle) plus the additional angle you're turning to, positive or negative dependant on input
+        //starting angle plus the additional angle you're turning to, positive or negative dependant on input
         float targetAngle = (targetAngleMax*-horizontalInput);
         //Make steps from current angle to target angle 
         float nextAngleMovedTo = Mathf.MoveTowardsAngle(currentAngle,targetAngle,turnSpeed*Time.deltaTime);
         //turn handler using nextAngleMovedTo
         transform.localRotation = Quaternion.Euler(0f, nextAngleMovedTo, 0f);
 
-        //If not going straight & particles are off
+
+
+
+
+        /*If not going straight & particles are off
         if (horizontalInput != 0 && !currentParticle.isPlaying){
-            //set particle to left or right depending on input
-            if(horizontalInput > 0){currentParticle = rightSkiParticles;}
-            else{currentParticle = leftSkiParticles;}
+
+            //set particle to left or right depending on input and stop other side particle
+            if(horizontalInput > 0){
+                currentParticle = rightSkiParticles;
+                leftSkiParticles.Stop();
+            }
+            else{
+                currentParticle = leftSkiParticles;
+                rightSkiParticles.Stop();
+            }
             //play particles 
             currentParticle.Play();
+        } */
+
+        if (horizontalInput > 0f && transform.rotation.y >= targetAngle)
+        {
+            if (!rightSkiParticles.isPlaying) rightSkiParticles.Play();
+            if (leftSkiParticles.isPlaying) leftSkiParticles.Stop();
         }
-        //if no input, turn off particles.
-        else if(horizontalInput == 0){currentParticle.Stop();}
+        else if (horizontalInput < 0f && transform.rotation.y <= targetAngle)
+        {
+            if (!leftSkiParticles.isPlaying) leftSkiParticles.Play();
+            if (rightSkiParticles.isPlaying) rightSkiParticles.Stop();
+        }
+        else
+        {
+            if (rightSkiParticles.isPlaying) rightSkiParticles.Stop();
+            if (leftSkiParticles.isPlaying) leftSkiParticles.Stop();
+        }
         
     }
     void FixedUpdate(){

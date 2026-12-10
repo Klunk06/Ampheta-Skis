@@ -26,7 +26,7 @@ public class FlagSpawner : MonoBehaviour
 
     IEnumerator SpawnRoutine(){
         while(true){
-            float waitTime = Random.Range(minSpawnTime, maxSpawnTime);
+            float waitTime = Random.Range(minSpawnTime*(5/playerController.gameSpeed), maxSpawnTime*(5/playerController.gameSpeed));
 
             float spawnPointX = transform.position.x + Random.Range(-spawnRange, spawnRange);
             Vector3 spawnPoint = new Vector3(spawnPointX,transform.position.y,transform.position.z);

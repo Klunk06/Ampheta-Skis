@@ -2,19 +2,27 @@ using UnityEngine;
 
 public class FloorReplacer : MonoBehaviour
 {
-    public GameObject floor;
-    public MoveForward moveForward;
-    public float floorRadius;
+    public float scrollSpeedY = 0.2f;
+    
+    private Renderer rend;
 
-    private GameObject spawnedFloor;
+    private GameObject player;
+    private PlayerController playerController;
 
     void Start()
     {
-        floorRadius = floor.GetComponent<Renderer>().bounds.size.x / 2;        
+        player = GameObject.FindWithTag("Player");
+        playerController = player.GetComponent<PlayerController>();
+
+        rend = GetComponent<Renderer>();
     }
 
     void Update()
     {
-
+        scrollSpeedY = 0.02f * playerController.gameSpeed;
+        float offsetY = Time.time * scrollSpeedY;
+        
+        // For URP/HDRP, change "_MainTex" to "_BaseMap" if needed
+        rend.material.mainTextureOffset = new Vector2(0, offsetY);
     }
 }
