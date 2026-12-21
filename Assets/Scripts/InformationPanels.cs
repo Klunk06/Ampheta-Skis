@@ -16,8 +16,8 @@ public class InformationPanels : MonoBehaviour
 
     public void InfoButtonClicked(){
         if(!inspirationPanel.activeInHierarchy && !whyPanel.activeInHierarchy){
-            inspirationPanel.SetActive(true);
-            whyPanel.SetActive(false);
+            inspirationPanel.SetActive(false);
+            whyPanel.SetActive(true);
         }
         else if(inspirationPanel.activeInHierarchy || whyPanel.activeInHierarchy){
             inspirationPanel.SetActive(false);

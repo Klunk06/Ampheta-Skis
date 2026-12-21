@@ -44,6 +44,8 @@ public class GameManager : MonoBehaviour
     public float EndTime;
     public float timeElapsed;
 
+    public int HighestMultiplier;
+
     void Start()
     {
         StopGame();
@@ -111,6 +113,9 @@ public class GameManager : MonoBehaviour
         FlagMultiplier++;
         multiplierScript.UpdateMultiplierText();
         UpdateGameSpeed();
+        if(FlagMultiplier > HighestMultiplier){
+            HighestMultiplier = FlagMultiplier;
+        }
     }
 
     public void ResetFlagMultiplier(){
@@ -131,15 +136,16 @@ public class GameManager : MonoBehaviour
             EndText = "\"Slippery Slope\"\n";
         }
         else if(MethScore > 0 && MethScore < 5){
-            EndText = "\"Recovery is Possible\"\nKeep trying to get a clean win";
+            EndText = "\"Almost a Clean Win\"\n";
         }
         else{
-            EndText = "\"D.A.R.E Student\"\nDrugs are bad!\nTake this star as a gift for daring to not do drugs";
+            EndText = "\"D.A.R.E Student\"\nDrugs are bad!\nTake this star as a gift\n for daring to not do drugs";
             Star.SetActive(true);
         }
+        string MaxComboString = "\n\nHighest Flag Combo: "+HighestMultiplier;
         float roundedElapsedTime = Mathf.Round(timeElapsed * 100f) / 100f;
         string ElapsedTimeString = "\nYour Time: "+roundedElapsedTime+" Seconds";
-        EndTextBox.text = "You got the Ending:\n"+EndText+ElapsedTimeString;
+        EndTextBox.text = "You got the Ending:\n"+EndText+MaxComboString+ElapsedTimeString;
     }   
 
 }

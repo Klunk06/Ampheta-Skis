@@ -1,0 +1,214 @@
+{
+    "asset": {
+        "version": "2.0",
+        "generator": "Open Asset Import Library (assimp v3.1.245689076)"
+    },
+    "accessors": [
+        {
+            "bufferView": 0,
+            "byteOffset": 0,
+            "componentType": 5126,
+            "count": 10003,
+            "type": "VEC3",
+            "max": [
+                1.643514633178711,
+                0.9350490570068359,
+                4.297555446624756
+            ],
+            "min": [
+                -1.643514633178711,
+                -3.0688633918762209,
+                -2.1694281101226808
+            ]
+        },
+        {
+            "bufferView": 1,
+            "byteOffset": 0,
+            "componentType": 5126,
+            "count": 10003,
+            "type": "VEC3",
+            "max": [
+                0.9998481273651123,
+                0.9999089241027832,
+                0.9976895451545715
+            ],
+            "min": [
+                -0.9998481273651123,
+                -0.9999910593032837,
+                -0.9999388456344605
+            ]
+        },
+        {
+            "bufferView": 2,
+            "byteOffset": 0,
+            "componentType": 5126,
+            "count": 10003,
+            "type": "VEC4",
+            "max": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+            ],
+            "min": [
+                -0.9999962449073792,
+                -0.999504029750824,
+                -0.9999962449073792,
+                -0.9999962449073792
+            ]
+        },
+        {
+            "bufferView": 3,
+            "byteOffset": 0,
+            "componentType": 5126,
+            "count": 10003,
+            "type": "VEC2",
+            "max": [
+                0.9980400204658508,
+                0.9980499744415283
+            ],
+            "min": [
+                0.0019499999471008778,
+                0.1776900291442871
+            ]
+        },
+        {
+            "bufferView": 4,
+            "byteOffset": 0,
+            "componentType": 5123,
+            "count": 58656,
+            "type": "SCALAR",
+            "max": [
+                10002.0
+            ],
+            "min": [
+                0.0
+            ]
+        }
+    ],
+    "buffers": [
+        {
+            "byteLength": 597456,
+            "uri": "Bear.bin"
+        }
+    ],
+    "bufferViews": [
+        {
+            "buffer": 0,
+            "byteOffset": 0,
+            "byteLength": 120036,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 120036,
+            "byteLength": 120036,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 240072,
+            "byteLength": 160048,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 400120,
+            "byteLength": 80024,
+            "target": 34962
+        },
+        {
+            "buffer": 0,
+            "byteOffset": 480144,
+            "byteLength": 117312,
+            "target": 34963
+        }
+    ],
+    "images": [
+        {
+            "uri": "Bear_1.bmp"
+        }
+    ],
+    "materials": [
+        {
+            "name": "defaultMat",
+            "pbrMetallicRoughness": {
+                "baseColorTexture": {
+                    "index": 0
+                },
+                "baseColorFactor": [
+                    0.6000000238418579,
+                    0.6000000238418579,
+                    0.6000000238418579,
+                    1.0
+                ],
+                "metallicFactor": 0.0
+            }
+        }
+    ],
+    "meshes": [
+        {
+            "name": "Group3917",
+            "primitives": [
+                {
+                    "mode": 4,
+                    "material": 0,
+                    "indices": 4,
+                    "attributes": {
+                        "POSITION": 0,
+                        "NORMAL": 1,
+                        "TANGENT": 2,
+                        "TEXCOORD_0": 3
+                    }
+                }
+            ]
+        }
+    ],
+    "nodes": [
+        {
+            "name": "Bear_1.obj",
+            "matrix": [
+                0.009999999776482582,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.009999999776482582,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.009999999776482582,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ],
+            "children": [
+                1
+            ]
+        },
+        {
+            "name": "Group3917",
+            "mesh": 0
+        }
+    ],
+    "samplers": [
+        {}
+    ],
+    "scenes": [
+        {
+            "nodes": [
+                0
+            ]
+        }
+    ],
+    "textures": [
+        {
+            "source": 0,
+            "sampler": 0
+        }
+    ],
+    "scene": 0
+}

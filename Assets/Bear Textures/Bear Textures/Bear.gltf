@@ -1,0 +1,188 @@
+{
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5125,
+      "count": 58656,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5126,
+      "count": 10003,
+      "max": [
+        1.64351463317871,
+        0.935049057006836,
+        4.29755544662476
+      ],
+      "min": [
+        -1.64351463317871,
+        -3.06886339187622,
+        -2.16942811012268
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 10003,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 10003,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 10003,
+      "type": "VEC2"
+    }
+  ],
+  "asset": {
+    "generator": "Adobe Substance 3D Painter 10.1.0",
+    "version": "2.0"
+  },
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteLength": 234624,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteLength": 120036,
+      "byteOffset": 234624,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 120036,
+      "byteOffset": 354660,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 160048,
+      "byteOffset": 474696,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 80024,
+      "byteOffset": 634744,
+      "target": 34962
+    }
+  ],
+  "buffers": [
+    {
+      "byteLength": 714768,
+      "uri": "Bear.bin"
+    }
+  ],
+  "images": [
+    {
+      "uri": "defaultMat_baseColor.png"
+    },
+    {
+      "uri": "defaultMat_occlusionRoughnessMetallic.png"
+    },
+    {
+      "uri": "defaultMat_normal.png"
+    }
+  ],
+  "materials": [
+    {
+      "alphaMode": "OPAQUE",
+      "name": "defaultMat",
+      "normalTexture": {
+        "index": 2
+      },
+      "occlusionTexture": {
+        "index": 1
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 1
+        }
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Group3917",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 2,
+            "POSITION": 1,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0,
+          "mode": 4
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "children": [
+        1
+      ],
+      "name": "Bear_1.obj",
+      "scale": [
+        0.00999999977648258,
+        0.00999999977648258,
+        0.00999999977648258
+      ]
+    },
+    {
+      "children": [
+        2
+      ],
+      "name": "Group3917"
+    },
+    {
+      "mesh": 0,
+      "name": "Group3917"
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9985,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "scene": 0,
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "source": 0
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    },
+    {
+      "sampler": 0,
+      "source": 2
+    }
+  ]
+}
