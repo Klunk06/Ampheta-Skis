@@ -46,6 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoveForward
   speed: 5
+  despawnPoint: 25
 --- !u!114 &2556341307043536853
 MonoBehaviour:
   m_ObjectHideFlags: 0

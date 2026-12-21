@@ -4,8 +4,11 @@ public class SpawnManager : MonoBehaviour
 {
     public GameObject[] prefabs;
     public float spawnRange = 8f;
-    private GameObject player;
-    private PlayerController playerController;
+
+    private GameObject GameManager;
+    private GameManager gameManager;
+
+    public GameObject TimerHand;
 
     public float minSpawnTime = .3f;
     public float maxSpawnTime = 2f;
@@ -14,31 +17,28 @@ public class SpawnManager : MonoBehaviour
 
     public float spawnPointX;
 
-    void Start()
-    {
-        player = GameObject.FindWithTag("Player");
-        playerController = player.GetComponent<PlayerController>();
-        
-        StartCoroutine(SpawnRoutine());
+    public float gameSpeed = 0;
+    void Start(){
+        GameManager = GameObject.FindWithTag("GameController"); 
+        gameManager = GameManager.GetComponent<GameManager>();        
     }
-    void Update()
-        {
-            if(spawnRange!=0){spawnRange = playerController.movementRange;}
-     
+    void Update(){
         }
-    IEnumerator SpawnRoutine()
-    {
-        while (true)
-        {
+
+    public void StartSpawnRoutine(){
+        StartCoroutine(SpawnRoutine());
+        }
+
+    IEnumerator SpawnRoutine(){
+        while (gameManager.GameOn){
+            gameSpeed = gameManager.gameSpeed;
+            
             spawnPointX = transform.position.x + Random.Range(-spawnRange, spawnRange);
             float spawnPointY = transform.position.y + Random.Range(0,heightRange);
             Vector3 spawnPoint = new Vector3(spawnPointX,spawnPointY,transform.position.z);
-
-            float waitTime = Random.Range(minSpawnTime*(5/playerController.gameSpeed), maxSpawnTime*(5/playerController.gameSpeed));
-            
             int randomPrefabIndex = Random.Range(0, prefabs.Length);
 
-    
+            float waitTime = Random.Range(minSpawnTime*(5/gameSpeed), maxSpawnTime*(5/gameSpeed));    
             yield return new WaitForSeconds(waitTime);
 
             Instantiate(prefabs[randomPrefabIndex], spawnPoint, prefabs[randomPrefabIndex].transform.rotation);
