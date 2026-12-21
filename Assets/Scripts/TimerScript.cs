@@ -8,6 +8,8 @@ public class NewMonoBehaviourScript : MonoBehaviour
     
     public GameObject GameManager;
     public GameManager gameManager;
+
+    public GameObject TimerBack;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -26,6 +28,8 @@ public class NewMonoBehaviourScript : MonoBehaviour
         }
         if(current.y <= TargetPosition){
             gameManager.StopGame();
+            Destroy(TimerBack);
+            Destroy(gameObject);
         }
     }
 }

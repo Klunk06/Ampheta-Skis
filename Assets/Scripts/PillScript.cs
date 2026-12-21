@@ -22,15 +22,21 @@ public class PillScript : MonoBehaviour
         MethScore = gameManager.GetMethScore();
         float randomStartRotation = Random.Range(0,360);
         transform.Rotate(0f,randomStartRotation,0f,Space.Self);
-        if(MethScore >= 3){transform.localScale = new Vector3(gameManager.MethScore*0.33f,gameManager.MethScore*0.33f,gameManager.MethScore*0.33f);}
+        if(MethScore >= 3){
+            transform.localScale = new Vector3(gameManager.MethScore*0.33f,gameManager.MethScore*0.33f,gameManager.MethScore*0.33f);
+            transform.position = new Vector3(transform.position.x,transform.position.y+MethScore,transform.position.z);
+            }
 
     }
 
     void Update()
     {
         float newY = startPos.y + Mathf.Sin(Time.time * bounceSpeed) * bounceHeight;
-        if(MethScore >= 3){newY = newY/MethScore;}
-        
+
+        if(MethScore >= 3){
+            newY = newY/MethScore;
+        }
+       
         transform.position = new Vector3(transform.position.x, newY, transform.position.z);
         transform.Rotate(0f, spinSpeed * Time.deltaTime, 0f, Space.Self);
     

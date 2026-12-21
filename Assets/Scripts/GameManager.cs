@@ -20,7 +20,6 @@ public class GameManager : MonoBehaviour
     public GameObject player;
     public PlayerController playerController;
 
-
     public int MethScore = 0;
 
     public TextMeshProUGUI MethScoreText;
@@ -39,10 +38,18 @@ public class GameManager : MonoBehaviour
 
     public MultiplierScript multiplierScript;
 
+    public GameObject startPanel;
+
+    public float StartTime;
+    public float EndTime;
+    public float timeElapsed;
+
     void Start()
     {
         StopGame();
         ResetFlagMultiplier();
+        startPanel.SetActive(true);
+        MethScoreText.gameObject.SetActive(false);
         flagSpawner = FlagSpawner.GetComponent<FlagSpawner>();
 
         spawnManagerList = FindObjectsByType<SpawnManager>(FindObjectsSortMode.None);
@@ -63,9 +70,10 @@ public class GameManager : MonoBehaviour
     }
 
     public void StartGame(){
-        
+        startPanel.SetActive(false);
         gameSpeed = 5;
         GameOn = true;
+        StartTime = Time.time;
         foreach (SpawnManager script in spawnManagerList){
             script.StartSpawnRoutine();
             }
@@ -80,6 +88,8 @@ public class GameManager : MonoBehaviour
             playerModel.SetActive(false);
             playerFallenModel.SetActive(true);
         }
+        EndTime = Time.time;
+        timeElapsed = EndTime - StartTime;
         GenerateEndText();
     }
 
@@ -89,6 +99,7 @@ public class GameManager : MonoBehaviour
 
     public void AddMethPoint(){
         MethScore++;
+        MethScoreText.gameObject.SetActive(true);
         MethScoreText.text = "Drugs Taken: "+MethScore;
         UpdateGameSpeed();
         if(MethScore == 5){musicHandler.SwitchTrack(MethSong);}
@@ -105,10 +116,11 @@ public class GameManager : MonoBehaviour
     public void ResetFlagMultiplier(){
         FlagMultiplier = 1;
         multiplierScript.DisableMultiplier();
+        UpdateGameSpeed();
     }
 
     public void UpdateGameSpeed(){
-        gameSpeed = (5 + MethScore*5) * FlagMultiplier;
+        gameSpeed = (5 + MethScore*5) + FlagMultiplier;
 
     }
 
@@ -116,16 +128,18 @@ public class GameManager : MonoBehaviour
         string EndText = "";
         EndGamePanel.SetActive(true);
         if(MethScore >= 5){
-            EndText = "\"Slippery Slope\"\nYou Became Addicted to Drugs";
+            EndText = "\"Slippery Slope\"\n";
         }
         else if(MethScore > 0 && MethScore < 5){
-            EndText = "\"Impressive\"\nYou only took a few drugs\nTry going a little slower next time";
+            EndText = "\"Recovery is Possible\"\nKeep trying to get a clean win";
         }
         else{
-            EndText = "\"D.A.R.E Student\"\nDrugs are bad!\nTake this star as a gift for daring to not do drugs"; 
+            EndText = "\"D.A.R.E Student\"\nDrugs are bad!\nTake this star as a gift for daring to not do drugs";
             Star.SetActive(true);
         }
-        EndTextBox.text = "You got the Ending:\n"+EndText;
+        float roundedElapsedTime = Mathf.Round(timeElapsed * 100f) / 100f;
+        string ElapsedTimeString = "\nYour Time: "+roundedElapsedTime+" Seconds";
+        EndTextBox.text = "You got the Ending:\n"+EndText+ElapsedTimeString;
     }   
 
 }

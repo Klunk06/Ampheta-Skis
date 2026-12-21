@@ -26,7 +26,6 @@ public class MultiplierScript : MonoBehaviour
         multiplierText.gameObject.SetActive(false);
     }
     public void UpdateMultiplierText(){
-        
         multiplierText.gameObject.SetActive(true);
         multiplierText.text = playerController.FlagMultiplier+"x";
     }

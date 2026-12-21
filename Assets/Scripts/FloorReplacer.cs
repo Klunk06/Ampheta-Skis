@@ -18,7 +18,6 @@ public class FloorReplacer : MonoBehaviour
     void Update()
     {
         float offsetY  = 0.02f * gameManager.gameSpeed * Time.time;
-
-        rend.material.mainTextureOffset = new Vector2(0, offsetY);
+        if(gameManager.GameOn){rend.material.mainTextureOffset = new Vector2(0, offsetY);}
     }
 }
